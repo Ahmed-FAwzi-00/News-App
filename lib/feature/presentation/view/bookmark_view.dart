@@ -19,20 +19,31 @@ class BookmarkView extends StatelessWidget {
           }
 
           return Padding(
-            padding: REdgeInsets.all(8.r),
-            child: ListView.builder(
-              itemCount: bookmarks.length,
-              itemBuilder: (context, index) {
-                final article = bookmarks[index];
-
-                return NewsTile(news: article);
-              },
+            padding: REdgeInsets.all(12.r),
+            child:
+            Scaffold(
+              appBar: AppBar(
+                title: Text(
+                  "Bookmarks",
+                  style: TextStyle(fontSize: 20.sp, fontWeight: FontWeight.bold),
+                ),
+                centerTitle: true,
+              ),
+              body: ListView.builder(
+                itemCount: bookmarks.length,
+                itemBuilder: (context, index) {
+                  final article = bookmarks[index];
+              
+                  return 
+                  NewsTile(news: article);
+                },
+              ),
             ),
           );
         }
 
         // Fallback for other states
-        return Center(child: CircularProgressIndicator());
+        return Center(child: Text("No bookmarks yet",style: TextStyle(fontSize: 20.sp,fontWeight: FontWeight.bold),));
       },
     );
   }

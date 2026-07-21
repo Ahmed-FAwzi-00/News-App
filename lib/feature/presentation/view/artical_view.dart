@@ -3,6 +3,7 @@ import 'package:flutter_bloc/flutter_bloc.dart';
 import 'package:flutter_screenutil/flutter_screenutil.dart';
 import 'package:news_app/feature/auth/model/news_model.dart';
 import 'package:news_app/feature/presentation/cubit/bookmark_cubit/bookmark_cubit.dart';
+import 'package:news_app/feature/presentation/cubit/bookmark_cubit/bookmark_state.dart';
 
 class ArticleDetailsView extends StatelessWidget {
 const ArticleDetailsView({
@@ -62,15 +63,15 @@ const ArticleDetailsView({
 
                        Spacer(),
 
-                      Builder(
-                        builder: (context) {
+                      BlocBuilder<BookmarkCubit, BookmarkState>(
+                        builder: (context,state) {
                           final cubit = context.read<BookmarkCubit>();
                           return IconButton(
                              onPressed: (){
                                cubit.toggleBookmark(article!);
                              },
                             icon: Icon(
-                             cubit.isBookmarked(article!)
+                             cubit.bookmarks.contains(article!)
                                       ? Icons.bookmark_outlined
                                       : Icons.bookmark_add_outlined,
                           ),
